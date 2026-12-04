@@ -2,6 +2,14 @@
 
 All notable changes to `@izhimu/pi-codegraph` will be documented in this file.
 
+## [0.6.0] - 2026-12-04
+
+### Changed
+- **Upstream server-instructions sync (`v1.6.0..v1.6.7+`)**: the skill now covers the "⚠️ This project's CodeGraph index is out of date" banner — answers from an older-engine index remain usable, rebuilding via `codegraph index` is the user's decision and is never auto-run. Other upstream instruction changes since the last sync predate 0.5.0 and were already covered; CLI flags used by the extension (`explore`, `sync`, `status`, `unlock`, `init`) are unchanged upstream (only the additive `init --local-only`).
+
+### Testing
+- Typecheck and smoke pass. Host API usage re-verified against current pi and oh-my-pi source; no host adaptation was needed.
+
 ## [0.5.2] - 2026-10-26
 
 ### Fixed

@@ -122,6 +122,12 @@ if (cliPresent()) {
 	if (!text.includes("1 explore calls")) {
 		fail(`/codegraph-status missing stats line, got: ${JSON.stringify(text)}`);
 	}
+	if (!text.includes("\x1b[2m│\x1b[0m")) {
+		fail(`malformed ANSI CSI escape in stats line: ${JSON.stringify(text)}`);
+	}
+	if (text.includes("\x1b2m") || text.includes(" 2m│")) {
+		fail(`unbracketed ESC sequence leaked into stats line: ${JSON.stringify(text)}`);
+	}
 } else {
 	console.log("status stats check skipped: codegraph CLI not on PATH");
 }
